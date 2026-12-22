@@ -30,7 +30,7 @@
                             100: '#dbeafe',
                             200: '#bfdbfe',
                             500: '#3b82f6',
-                            600: '#1d4ed8', // Xanh dương chủ đạo chuẩn Azota
+                            600: '#1d4ed8',
                             700: '#1e40af',
                             800: '#1e3a8a',
                         }
@@ -44,7 +44,6 @@
         html {
             scroll-behavior: smooth;
         }
-        /* Tùy chỉnh thanh cuộn */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -66,9 +65,9 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-azota-100 selection:text-azota-800">
 
-    <!-- ==================== MODAL THÔNG BÁO / XÁC NHẬN TÙY CHỈNH ==================== -->
-    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 transition-opacity">
-        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 transform transition-all border border-slate-100">
+    <!-- ==================== MODAL THÔNG BÁO / XÁC NHẬN ==================== -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 transition-opacity">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-100">
             <div class="flex items-start gap-4">
                 <div id="modalIconWrap" class="p-3 rounded-xl bg-azota-50 text-azota-600 shrink-0">
                     <i id="modalIcon" data-lucide="info" class="w-6 h-6"></i>
@@ -87,7 +86,6 @@
 
     <!-- ==================== MÀN HÌNH 1: KHỞI ĐỘNG & NHẬP ĐỀ CƯƠNG ==================== -->
     <div id="setupScreen" class="min-h-screen flex flex-col">
-        <!-- Navbar Top -->
         <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
@@ -106,45 +104,36 @@
             </div>
         </header>
 
-        <!-- Main Setup Content -->
         <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                
-                <!-- Cột Trái: Nhập Dữ Liệu Đề Cương (7 cột) -->
                 <div class="lg:col-span-7 space-y-6">
-                    <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-6">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                             <div>
                                 <h1 class="text-xl font-bold text-slate-900">Tải lên đề cương ôn tập</h1>
-                                <p class="text-sm text-slate-500 mt-0.5">Hỗ trợ file Word (.docx), PDF (.pdf), Text (.txt) hoặc dán trực tiếp nội dung.</p>
+                                <p class="text-sm text-slate-500 mt-0.5">Hỗ trợ Word (.docx) & PDF (.pdf) dò màu chữ/highlight/viền, TXT.</p>
                             </div>
                             <button onclick="openFormatGuide()" class="text-xs font-semibold text-azota-600 hover:underline flex items-center gap-1">
                                 <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> Hướng dẫn định dạng
                             </button>
                         </div>
 
-                        <!-- Khu vực Kéo thả / Chọn File -->
                         <label id="dropZone" for="fileInput" class="group relative flex flex-col items-center justify-center w-full p-6 border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50/70 hover:bg-azota-50/50 hover:border-azota-500 transition cursor-pointer">
                             <input id="fileInput" type="file" accept=".txt,.docx,.pdf" class="hidden" />
-                            <div class="w-12 h-12 rounded-2xl bg-white shadow-xs border border-slate-200 flex items-center justify-center text-azota-600 group-hover:scale-105 transition">
+                            <div class="w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-200 flex items-center justify-center text-azota-600 group-hover:scale-105 transition">
                                 <i data-lucide="upload-cloud" class="w-6 h-6"></i>
                             </div>
-                            <p class="mt-3 text-sm font-semibold text-slate-700">
-                                Bấm để chọn file hoặc kéo thả vào đây
-                            </p>
-                            <p class="mt-1 text-xs text-slate-500">
-                                Hỗ trợ: <span class="font-medium text-slate-700">.DOCX</span>, <span class="font-medium text-slate-700">.PDF</span>, <span class="font-medium text-slate-700">.TXT</span>
-                            </p>
+                            <p class="mt-3 text-sm font-semibold text-slate-700">Bấm để chọn file hoặc kéo thả vào đây</p>
+                            <p class="mt-1 text-xs text-slate-500">Hỗ trợ: <span class="font-medium text-slate-700">.DOCX</span>, <span class="font-medium text-slate-700">.PDF</span>, <span class="font-medium text-slate-700">.TXT</span></p>
                             <div id="fileLoadingBadge" class="hidden mt-3 items-center gap-2 px-3 py-1.5 rounded-full bg-azota-100 text-azota-800 text-xs font-medium">
                                 <svg class="animate-spin h-4 w-4 text-azota-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                                 </svg>
-                                <span>Đang trích xuất văn bản từ file...</span>
+                                <span>Đang trích xuất văn bản & dò màu đáp án...</span>
                             </div>
                         </label>
 
-                        <!-- Khung nhập / chỉnh sửa văn bản trực tiếp -->
                         <div class="mt-5">
                             <div class="flex items-center justify-between mb-2">
                                 <label for="rawTextInput" class="text-sm font-semibold text-slate-700 flex items-center gap-1.5">
@@ -152,13 +141,13 @@
                                     Nội dung ngân hàng câu hỏi
                                 </label>
                                 <div class="flex items-center gap-3">
-                                    <button onclick="loadSampleData(false)" class="text-xs font-medium text-azota-600 hover:text-azota-700">Nạp 30 câu mẫu</button>
+                                    <button onclick="downloadBankTxt()" class="text-xs font-medium text-emerald-600 hover:text-emerald-700">Xuất .TXT</button>
+                                    <button onclick="loadSampleData(false)" class="text-xs font-medium text-azota-600 hover:text-azota-700">Nạp mẫu</button>
                                     <button onclick="clearInput()" class="text-xs font-medium text-rose-500 hover:text-rose-600">Xóa trắng</button>
                                 </div>
                             </div>
-                            <textarea id="rawTextInput" rows="11" placeholder="Dán nội dung đề cương trắc nghiệm tại đây...&#10;&#10;Ví dụ:&#10;Câu 1: Thủ đô của Việt Nam là gì?&#10;A. TP. Hồ Chí Minh&#10;*B. Hà Nội&#10;C. Đà Nẵng&#10;D. Hải Phòng&#10;&#10;Giải thích: Hà Nội là thủ đô của nước CHXHCN Việt Nam." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm text-slate-800 focus:border-azota-600 focus:ring-2 focus:ring-azota-600/20 outline-none transition leading-relaxed"></textarea>
-                            
-                            <!-- Thanh trạng thái nhận diện câu hỏi -->
+                            <textarea id="rawTextInput" rows="11" placeholder="Dán nội dung đề cương trắc nghiệm tại đây..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm text-slate-800 focus:border-azota-600 focus:ring-2 focus:ring-azota-600/20 outline-none transition leading-relaxed"></textarea>
+
                             <div class="mt-3 flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
                                 <div class="flex items-center gap-2 text-sm">
                                     <span id="parseStatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
@@ -172,9 +161,8 @@
                     </div>
                 </div>
 
-                <!-- Cột Phải: Cấu Hình Bài Thi (5 cột) -->
                 <div class="lg:col-span-5 space-y-6">
-                    <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-6 sticky top-24">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sticky top-24">
                         <div class="flex items-center gap-2.5 pb-4 border-b border-slate-100">
                             <div class="p-2 rounded-xl bg-azota-50 text-azota-600">
                                 <i data-lucide="sliders" class="w-5 h-5"></i>
@@ -186,13 +174,11 @@
                         </div>
 
                         <div class="mt-5 space-y-5">
-                            <!-- Tên bài thi -->
                             <div>
                                 <label for="examTitleInput" class="block text-sm font-semibold text-slate-700 mb-1.5">Tên bài luyện tập</label>
                                 <input id="examTitleInput" type="text" value="Đề ôn tập trắc nghiệm ngẫu nhiên" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-azota-600 focus:ring-2 focus:ring-azota-600/20 outline-none transition">
                             </div>
 
-                            <!-- Chế độ chọn số lượng câu hỏi ngẫu nhiên -->
                             <div>
                                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">Số lượng câu hỏi mỗi lượt thi</label>
                                 <div class="grid grid-cols-2 gap-2.5">
@@ -206,14 +192,12 @@
                                     </button>
                                 </div>
 
-                                <!-- Input tùy chỉnh số câu (ẩn mặc định) -->
                                 <div id="customCountWrapper" class="hidden mt-3 flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
                                     <label for="customQuestionCount" class="text-sm text-slate-700 font-medium flex-1">Số câu muốn làm:</label>
-                                    <input id="customQuestionCount" type="number" min="1" max="200" value="25" class="w-24 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-center text-azota-700 focus:border-azota-600 outline-none">
+                                    <input id="customQuestionCount" type="number" min="1" max="500" value="25" class="w-24 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-center text-azota-700 focus:border-azota-600 outline-none">
                                 </div>
                             </div>
 
-                            <!-- Thời gian làm bài -->
                             <div>
                                 <label for="timeLimitSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">Thời gian làm bài</label>
                                 <div class="relative">
@@ -229,7 +213,6 @@
                                 </div>
                             </div>
 
-                            <!-- Tùy chọn đảo đáp án -->
                             <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
                                 <div>
                                     <div class="text-sm font-semibold text-slate-800">Đảo thứ tự đáp án A, B, C, D</div>
@@ -241,7 +224,6 @@
                                 </label>
                             </div>
 
-                            <!-- Nút Bắt Đầu Làm Bài -->
                             <button onclick="startExam()" class="w-full py-3.5 px-6 rounded-xl bg-azota-600 hover:bg-azota-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-azota-600/25 flex items-center justify-center gap-2 transition cursor-pointer">
                                 <i data-lucide="play-circle" class="w-5 h-5"></i>
                                 <span>BẮT ĐẦU LÀM BÀI</span>
@@ -249,17 +231,14 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </main>
     </div>
 
-    <!-- ==================== MÀN HÌNH 2: GIAO DIỆN LÀM BÀI THI (CHUẨN AZOTA) ==================== -->
+    <!-- ==================== MÀN HÌNH 2: GIAO DIỆN LÀM BÀI THI ==================== -->
     <div id="examScreen" class="hidden min-h-screen flex flex-col bg-slate-100/80">
-        <!-- Sticky Top Header -->
-        <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-                <!-- Left: Back & Exam Title -->
                 <div class="flex items-center gap-3 min-w-0">
                     <button onclick="confirmExitExam()" title="Thoát về màn hình chính" class="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition shrink-0">
                         <i data-lucide="arrow-left" class="w-5 h-5"></i>
@@ -270,15 +249,12 @@
                     </div>
                 </div>
 
-                <!-- Center/Right: Timer & Submit Button -->
                 <div class="flex items-center gap-3 sm:gap-5 shrink-0">
-                    <!-- Đồng hồ đếm ngược -->
                     <div id="timerBox" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-azota-50 border border-azota-200 text-azota-700 font-bold text-sm sm:text-base">
                         <i data-lucide="clock" class="w-4 h-4 sm:w-5 sm:h-5 text-azota-600"></i>
                         <span id="timerDisplay" class="tabular-nums tracking-wider">20:00</span>
                     </div>
 
-                    <!-- Nút Nộp Bài -->
                     <button onclick="confirmSubmitExam()" class="px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl bg-azota-600 hover:bg-azota-700 text-white font-bold text-sm shadow-md shadow-azota-600/20 flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="send" class="w-4 h-4"></i>
                         <span>Nộp bài</span>
@@ -287,29 +263,20 @@
             </div>
         </header>
 
-        <!-- Main 2-Column Exam Workspace -->
         <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
             <div class="flex flex-col lg:flex-row gap-6 items-start">
-                
-                <!-- Cột Trái (70%): Danh sách câu hỏi -->
-                <div id="questionsContainer" class="w-full lg:w-[70%] space-y-5 pb-20 lg:pb-6">
-                    <!-- Các thẻ câu hỏi sẽ được render bằng JavaScript -->
-                </div>
+                <div id="questionsContainer" class="w-full lg:w-[70%] space-y-5 pb-20 lg:pb-6"></div>
 
-                <!-- Cột Phải (30%): Phiếu Trả Lời / Bảng Điều Hướng Câu Hỏi -->
-                <aside class="w-full lg:w-[30%] lg:sticky lg:top-22">
-                    <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5">
+                <aside class="w-full lg:w-[30%] lg:sticky lg:top-24">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
                         <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
                             <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
                                 <i data-lucide="layout-grid" class="w-4 h-4 text-azota-600"></i>
                                 Phiếu trả lời
                             </h2>
-                            <span id="progressCounter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-azota-50 text-azota-700">
-                                0/20 câu
-                            </span>
+                            <span id="progressCounter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-azota-50 text-azota-700">0/20 câu</span>
                         </div>
 
-                        <!-- Chú thích màu sắc -->
                         <div class="grid grid-cols-3 gap-2 py-3 text-[11px] font-medium text-slate-600 border-b border-slate-100">
                             <div class="flex items-center gap-1.5">
                                 <span class="w-3 h-3 rounded-sm bg-azota-600 inline-block shrink-0"></span>
@@ -325,10 +292,7 @@
                             </div>
                         </div>
 
-                        <!-- Lưới các ô số câu hỏi -->
-                        <div id="questionPaletteGrid" class="mt-4 grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[55vh] overflow-y-auto pr-1">
-                            <!-- Các nút số câu 1..N -->
-                        </div>
+                        <div id="questionPaletteGrid" class="mt-4 grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[55vh] overflow-y-auto pr-1"></div>
 
                         <div class="mt-5 pt-4 border-t border-slate-100">
                             <button onclick="confirmSubmitExam()" class="w-full py-2.5 px-4 rounded-xl bg-azota-50 hover:bg-azota-100 text-azota-700 font-bold text-sm border border-azota-200 transition cursor-pointer">
@@ -337,14 +301,12 @@
                         </div>
                     </div>
                 </aside>
-
             </div>
         </main>
     </div>
 
-    <!-- ==================== MÀN HÌNH 3: KẾT QUẢ & XEM LẠI CHI TIẾT ==================== -->
+    <!-- ==================== MÀN HÌNH 3: KẾT QUẢ & SỬA KEY ==================== -->
     <div id="resultScreen" class="hidden min-h-screen flex flex-col bg-slate-50">
-        <!-- Header Kết Quả -->
         <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
@@ -352,50 +314,50 @@
                     <span class="font-bold text-slate-900 text-base sm:text-lg">Kết quả bài làm</span>
                 </div>
                 <div class="flex items-center gap-2.5">
+                    <button onclick="downloadBankTxt()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">
+                        Lưu đề đã sửa (.TXT)
+                    </button>
                     <button onclick="backToSetup()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
                         Đổi đề cương
                     </button>
                     <button onclick="startNewRandomQuiz()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-azota-600 hover:bg-azota-700 shadow-sm flex items-center gap-1.5 transition cursor-pointer">
                         <i data-lucide="shuffle" class="w-4 h-4"></i>
-                        <span>Làm đề mới (Đổi câu ngẫu nhiên)</span>
+                        <span>Làm đề mới</span>
                     </button>
                 </div>
             </div>
         </header>
 
         <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
-            <!-- Bảng Tổng Hợp Điểm Số -->
-            <div class="bg-white rounded-3xl shadow-xs border border-slate-200 overflow-hidden">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="bg-gradient-to-r from-azota-700 via-azota-600 to-blue-500 px-6 py-8 text-white text-center relative">
                     <p class="text-blue-100 text-sm font-medium uppercase tracking-wider">Điểm số của bạn</p>
                     <div class="mt-2 flex items-baseline justify-center gap-1">
                         <span id="finalScoreText" class="text-5xl sm:text-6xl font-extrabold tracking-tight">8.5</span>
                         <span class="text-xl sm:text-2xl text-blue-200 font-semibold">/ 10</span>
                     </div>
-                    <p id="scoreFeedbackMsg" class="mt-2 text-sm sm:text-base text-blue-50 font-medium">Làm tốt lắm! Bạn đã nắm vững phần lớn kiến thức.</p>
+                    <p id="scoreFeedbackMsg" class="mt-2 text-sm sm:text-base text-blue-50 font-medium"></p>
                 </div>
 
-                <!-- 4 Chỉ số thống kê -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
                     <div class="p-5 text-center">
                         <div class="text-xs font-semibold text-slate-400 uppercase">Số câu đúng</div>
-                        <div id="statCorrect" class="mt-1 text-xl font-bold text-emerald-600">18 / 22</div>
+                        <div id="statCorrect" class="mt-1 text-xl font-bold text-emerald-600">0 / 0</div>
                     </div>
                     <div class="p-5 text-center">
                         <div class="text-xs font-semibold text-slate-400 uppercase">Số câu sai</div>
-                        <div id="statWrong" class="mt-1 text-xl font-bold text-rose-600">3</div>
+                        <div id="statWrong" class="mt-1 text-xl font-bold text-rose-600">0</div>
                     </div>
                     <div class="p-5 text-center">
                         <div class="text-xs font-semibold text-slate-400 uppercase">Chưa trả lời</div>
-                        <div id="statUnanswered" class="mt-1 text-xl font-bold text-slate-600">1</div>
+                        <div id="statUnanswered" class="mt-1 text-xl font-bold text-slate-600">0</div>
                     </div>
                     <div class="p-5 text-center">
                         <div class="text-xs font-semibold text-slate-400 uppercase">Thời gian làm</div>
-                        <div id="statTimeTaken" class="mt-1 text-xl font-bold text-azota-600">08:45</div>
+                        <div id="statTimeTaken" class="mt-1 text-xl font-bold text-azota-600">00:00</div>
                     </div>
                 </div>
 
-                <!-- Thanh hành động nhanh -->
                 <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-semibold text-slate-500">Lọc xem lại:</span>
@@ -409,283 +371,85 @@
                 </div>
             </div>
 
-            <!-- Danh sách chi tiết từng câu hỏi & Đáp án -->
             <div class="space-y-4">
-                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <i data-lucide="check-square" class="w-5 h-5 text-azota-600"></i>
-                    Chi tiết bài làm & Đáp án
-                </h2>
-                <div id="reviewContainer" class="space-y-5">
-                    <!-- Nội dung chấm chi tiết render bằng JS -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="check-square" class="w-5 h-5 text-azota-600"></i>
+                        Chi tiết bài làm & Đáp án
+                    </h2>
+                    <span class="text-xs text-slate-500">Mẹo: Bấm <strong>Đặt làm đáp án đúng</strong> ở câu bị lệch key để cập nhật lại điểm & bank.</span>
                 </div>
+                <div id="reviewContainer" class="space-y-5"></div>
             </div>
         </main>
     </div>
 
-    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
-        // Khởi tạo PDF.js worker
         if (window.pdfjsLib) {
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
         }
 
-        // ==================== TRẠNG THÁI ỨNG DỤNG ====================
-        let questionBank = [];        // Toàn bộ câu hỏi phân tích được từ đề cương
-        let activeQuestions = [];     // Danh sách 20-25 câu hỏi ngẫu nhiên cho lượt thi hiện tại
-        let userAnswers = {};         // { questionIndex: optionIndex }
-        let flaggedQuestions = new Set(); // Tập hợp index các câu được gắn cờ xem lại
-        let questionCountMode = 'range'; // 'range' (20-25) hoặc 'custom'
+        let questionBank = [];
+        let activeQuestions = [];
+        let userAnswers = {};
+        let flaggedQuestions = new Set();
+        let questionCountMode = 'range';
         let timerInterval = null;
         let remainingSeconds = 0;
         let totalExamSeconds = 0;
         let examStartTime = 0;
+        let lastExamElapsedSeconds = 1;
+        let currentReviewFilter = 'all';
 
-        // ==================== DỮ LIỆU MẪU (30 CÂU HỎI ĐA LĨNH VỰC) ====================
-        const SAMPLE_QUESTIONS_TEXT = `Câu 1: Trong lịch sử Việt Nam, chiến thắng Bạch Đằng năm 938 gắn liền với tên tuổi của vị anh hùng dân tộc nào?
-A. Lý Thường Kiệt
-*B. Ngô Quyền
-C. Trần Hưng Đạo
-D. Lê Lợi
-Giải thích: Năm 938, Ngô Quyền đánh tan quân Nam Hán trên sông Bạch Đằng, chấm dứt hơn 1000 năm Bắc thuộc.
+        const SAMPLE_QUESTIONS_TEXT = `Câu 1: Mặt xã hội của phương thức sản xuất là gì?
+A. Cơ sở hạ tầng
+B. Lực lượng sản xuất
+C. Kiến trúc thượng tầng
+*D. Quan hệ sản xuất
+Giải thích: Phương thức sản xuất gồm lực lượng sản xuất (mặt tự nhiên) và quan hệ sản xuất (mặt xã hội).
 
 Câu 2: Đơn vị cơ bản của sự sống, cấu tạo nên mọi cơ thể sinh vật là gì?
 A. Mô
 B. Cơ quan
 *C. Tế bào
-D. Hệ cơ quan
-Giải thích: Mọi cơ thể sống đều được cấu tạo từ một hoặc nhiều tế bào.
+D. Hệ cơ quan`;
 
-Câu 3: Ngôn ngữ lập trình nào sau đây chạy trực tiếp trên trình duyệt web để tạo tương tác động cho trang web?
-A. Python
-B. C++
-*C. JavaScript
-D. SQL
-Giải thích: JavaScript là ngôn ngữ kịch bản phía client tiêu chuẩn của web.
-
-Câu 4: Hành tinh nào nằm gần Mặt Trời nhất trong Hệ Mặt Trời?
-*A. Sao Thủy (Mercury)
-B. Sao Kim (Venus)
-C. Sao Hỏa (Mars)
-D. Trái Đất (Earth)
-Giải thích: Thứ tự từ Mặt Trời ra ngoài: Thủy, Kim, Trái Đất, Hỏa, Mộc, Thổ, Thiên Vương, Hải Vương.
-
-Câu 5: Tác phẩm "Truyện Kiều" của đại thi hào Nguyễn Du được viết theo thể thơ nào?
-A. Song thất lục bát
-*B. Lục bát
-C. Thất ngôn bát cú Đường luật
-D. Tự do
-Giải thích: Truyện Kiều gồm 3.254 câu thơ viết theo thể lục bát truyền thống.
-
-Câu 6: Công thức hóa học của axit sunfuric là gì?
-A. HCl
-B. HNO3
-*C. H2SO4
-D. H2CO3
-
-Câu 7: Đỉnh núi nào cao nhất Việt Nam và được mệnh danh là "Nóc nhà Đông Dương"?
-A. Pu Si Lung
-B. Bạch Mộc Lương Tử
-*C. Fansipan
-D. Tà Xùa
-Giải thích: Đỉnh Fansipan thuộc dãy Hoàng Liên Sơn cao 3.147,3 mét.
-
-Câu 8: Trong hệ điều hành Windows, tổ hợp phím tắt nào dùng để sao chép (Copy) đối tượng đang chọn?
-A. Ctrl + X
-*B. Ctrl + C
-C. Ctrl + V
-D. Ctrl + Z
-
-Câu 9: Nguyên tố hóa học nào chiếm tỷ lệ phần trăm lớn nhất trong khí quyển Trái Đất?
-A. Oxy (O2)
-B. Cacbonic (CO2)
-*C. Nitơ (N2)
-D. Argon (Ar)
-Giải thích: Nitơ chiếm khoảng 78% thể tích khí quyển Trái Đất, Oxy chiếm khoảng 21%.
-
-Câu 10: Vịnh Hạ Long được UNESCO công nhận là Di sản Thiên nhiên Thế giới lần đầu tiên vào năm nào?
-A. 1990
-*B. 1994
-C. 2000
-D. 2011
-
-Câu 11: Trong toán học, số Pi (π) xấp xỉ bằng bao nhiêu?
-A. 2,14
-*B. 3,14
-C. 4,13
-D. 1,41
-
-Câu 12: Bộ phận nào của máy tính được ví như "bộ não" xử lý mọi tính toán và lệnh điều khiển?
-A. RAM
-B. Ổ cứng SSD
-*C. CPU
-D. Card màn hình (GPU)
-
-Câu 13: Quốc gia nào có diện tích lãnh thổ lớn nhất thế giới hiện nay?
-A. Canada
-B. Trung Quốc
-C. Hoa Kỳ
-*D. Liên bang Nga
-
-Câu 14: Hiện tượng nước chuyển từ thể lỏng sang thể khí gọi là gì?
-A. Ngưng tụ
-B. Đông đặc
-*C. Bay hơi
-D. Nóng chảy
-
-Câu 15: Ai là tác giả của bản "Tuyên ngôn Độc lập" khai sinh ra nước Việt Nam Dân chủ Cộng hòa ngày 2/9/1945?
-*A. Hồ Chí Minh
-B. Võ Nguyên Giáp
-C. Phạm Văn Đồng
-D. Trường Chinh
-
-Câu 16: Trong mạng máy tính, giao thức HTTP viết tắt của cụm từ nào?
-*A. HyperText Transfer Protocol
-B. High Tech Transfer Process
-C. Hyperlink Text Transmission Program
-D. Home Tool Transfer Protocol
-
-Câu 17: Vitamin nào được cơ thể tổng hợp chủ yếu khi da tiếp xúc với ánh nắng mặt trời?
-A. Vitamin A
-B. Vitamin C
-*C. Vitamin D
-D. Vitamin B12
-
-Câu 18: Sông nào dài nhất thế giới?
-A. Sông Amazon
-*B. Sông Nile
-C. Sông Trường Giang
-D. Sông Mê Kông
-
-Câu 19: Trong vật lý, đơn vị đo cường độ dòng điện trong hệ SI là gì?
-A. Vôn (V)
-B. Ôm (Ω)
-*C. Ampe (A)
-D. Oát (W)
-
-Câu 20: Thành phố nào của Việt Nam được mệnh danh là "Thành phố ngàn hoa"?
-A. Nha Trang
-*B. Đà Lạt
-C. Sa Pa
-D. Huế
-
-Câu 21: Cấu trúc dữ liệu nào hoạt động theo nguyên tắc "Vào sau - Ra trước" (LIFO)?
-A. Hàng đợi (Queue)
-*B. Ngăn xếp (Stack)
-C. Danh sách liên kết (Linked List)
-D. Cây nhị phân (Binary Tree)
-
-Câu 22: Loài động vật có vú nào lớn nhất còn tồn tại trên Trái Đất hiện nay?
-A. Voi châu Phi
-*B. Cá voi xanh
-C. Hươu cao cổ
-D. Cá nhà táng
-
-Câu 23: Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư về Đại La và đổi tên thành gì?
-A. Đông Đô
-*B. Thăng Long
-C. Phú Xuân
-D. Gia Định
-
-Câu 24: Trong bảng tuần hoàn hóa học, ký hiệu "Au" đại diện cho nguyên tố nào?
-A. Bạc
-B. Nhôm
-*C. Vàng
-D. Đồng
-
-Câu 25: Giao thức nào sau đây giúp bảo mật dữ liệu truyền tải trên web bằng mã hóa SSL/TLS?
-A. FTP
-B. HTTP
-*C. HTTPS
-D. SMTP
-
-Câu 26: Ai là nhà bác học đã tìm ra định luật vạn vật hấp dẫn?
-A. Albert Einstein
-*B. Isaac Newton
-C. Galileo Galilei
-D. Nikola Tesla
-
-Câu 27: Đâu là tên một loại bộ nhớ tạm thời sẽ mất dữ liệu khi tắt nguồn máy tính?
-A. ROM
-B. HDD
-*C. RAM
-D. USB Flash
-
-Câu 28: Châu lục nào có diện tích lớn nhất trên Trái Đất?
-A. Châu Phi
-B. Châu Mỹ
-*C. Châu Á
-D. Châu Âu
-
-Câu 29: Trong HTML, thẻ nào được dùng để tạo một liên kết (hyperlink)?
-A. <link>
-*B. <a>
-C. <href>
-D. <url>
-
-Câu 30: Quá trình cây xanh sử dụng ánh sáng mặt trời để tổng hợp chất hữu cơ từ CO2 và nước gọi là gì?
-A. Hô hấp
-*B. Quang hợp
-C. Thoát hơi nước
-D. Thẩm thấu`;
-
-        // ==================== KHỞI TẠO SỰ KIỆN KHI TẢI TRANG ====================
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-
             const rawTextInput = document.getElementById('rawTextInput');
             const fileInput = document.getElementById('fileInput');
             const dropZone = document.getElementById('dropZone');
 
-            // Tự động phân tích khi người dùng gõ hoặc dán văn bản
             let debounceTimer;
             rawTextInput.addEventListener('input', () => {
                 clearTimeout(debounceTimer);
-                debounceTimer = setTimeout(() => {
-                    parseAndValidate(false);
-                }, 400);
+                debounceTimer = setTimeout(() => parseAndValidate(false), 350);
             });
 
-            // Xử lý chọn file
             fileInput.addEventListener('change', (e) => {
-                if (e.target.files && e.target.files[0]) {
-                    handleFileUpload(e.target.files[0]);
-                }
+                if (e.target.files && e.target.files[0]) handleFileUpload(e.target.files[0]);
             });
 
-            // Xử lý kéo thả file
             dropZone.addEventListener('dragover', (e) => {
                 e.preventDefault();
                 dropZone.classList.add('border-azota-600', 'bg-azota-50/70');
             });
-
-            dropZone.addEventListener('dragleave', () => {
-                dropZone.classList.remove('border-azota-600', 'bg-azota-50/70');
-            });
-
+            dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-azota-600', 'bg-azota-50/70'));
             dropZone.addEventListener('drop', (e) => {
                 e.preventDefault();
                 dropZone.classList.remove('border-azota-600', 'bg-azota-50/70');
-                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-                    handleFileUpload(e.dataTransfer.files[0]);
-                }
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFileUpload(e.target.files[0]);
             });
         });
 
-        // ==================== HỆ THỐNG MODAL THÔNG BÁO (THAY THẾ ALERT/CONFIRM) ====================
         function showModal({ title, message, type = 'info', showCancel = false, confirmText = 'Đồng ý', onConfirm = null }) {
             const modal = document.getElementById('customModal');
-            const titleEl = document.getElementById('modalTitle');
-            const msgEl = document.getElementById('modalMessage');
-            const cancelBtn = document.getElementById('modalCancelBtn');
-            const confirmBtn = document.getElementById('modalConfirmBtn');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').innerHTML = message;
+            document.getElementById('modalConfirmBtn').textContent = confirmText;
+
             const iconWrap = document.getElementById('modalIconWrap');
             const iconEl = document.getElementById('modalIcon');
-
-            titleEl.textContent = title;
-            msgEl.innerHTML = message;
-            confirmBtn.textContent = confirmText;
-
-            // Đổi màu icon theo loại thông báo
             if (type === 'warning') {
                 iconWrap.className = 'p-3 rounded-xl bg-amber-50 text-amber-600 shrink-0';
                 iconEl.setAttribute('data-lucide', 'alert-triangle');
@@ -698,12 +462,8 @@ D. Thẩm thấu`;
             }
             lucide.createIcons();
 
-            if (showCancel) {
-                cancelBtn.classList.remove('hidden');
-            } else {
-                cancelBtn.classList.add('hidden');
-            }
-
+            const cancelBtn = document.getElementById('modalCancelBtn');
+            cancelBtn.classList.toggle('hidden', !showCancel);
             modal.classList.remove('hidden');
             modal.classList.add('flex');
 
@@ -711,9 +471,8 @@ D. Thẩm thấu`;
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
             };
-
             cancelBtn.onclick = closeModal;
-            confirmBtn.onclick = () => {
+            document.getElementById('modalConfirmBtn').onclick = () => {
                 closeModal();
                 if (typeof onConfirm === 'function') onConfirm();
             };
@@ -723,66 +482,54 @@ D. Thẩm thấu`;
             showModal({
                 title: 'Hướng dẫn định dạng đề cương chuẩn',
                 message: `
-                    <div class="space-y-2 text-left text-xs sm:text-sm">
-                        <p>Hệ thống tự động nhận diện linh hoạt các định dạng phổ biến:</p>
-                        <ul class="list-disc pl-4 space-y-1 text-slate-600">
-                            <li><strong>Bắt đầu câu hỏi:</strong> <code>Câu 1:</code>, <code>Câu 1.</code>, <code>1.</code>, <code>Bài 1:</code></li>
-                            <li><strong>Các đáp án:</strong> <code>A.</code>, <code>B.</code>, <code>C.</code>, <code>D.</code> (viết dọc từng dòng hoặc ngang hàng).</li>
-                            <li><strong>Đánh dấu đáp án đúng:</strong> Đặt dấu sao <code>*A.</code>, gạch chân/in đậm trong Word, hoặc ghi <code>Đáp án: A</code> dưới mỗi câu, hoặc kèm bảng đáp án ở cuối file.</li>
-                        </ul>
-                    </div>
+                    <ul class="list-disc pl-4 space-y-1 text-slate-600 text-xs sm:text-sm">
+                        <li><strong>Câu hỏi:</strong> <code>Câu 1:</code>, <code>1.</code></li>
+                        <li><strong>Đáp án:</strong> <code>A.</code>, <code>B.</code>, <code>C.</code>, <code>D.</code></li>
+                        <li><strong>.docx:</strong> Tự dò in đậm, gạch chân, đổi màu chữ, highlight, viền màu.</li>
+                        <li><strong>.pdf:</strong> Tự dò màu chữ qua operator list (không áp dụng cho PDF ảnh scan).</li>
+                        <li><strong>.txt / dự phòng:</strong> Đặt <code>*D.</code> hoặc <code>Đáp án đúng: D</code>.</li>
+                    </ul>
                 `,
                 confirmText: 'Đã hiểu'
             });
         }
 
-        // ==================== XỬ LÝ ĐỌC FILE (.TXT, .DOCX, .PDF) ====================
         async function handleFileUpload(file) {
             const loadingBadge = document.getElementById('fileLoadingBadge');
-            const rawTextInput = document.getElementById('rawTextInput');
-            const examTitleInput = document.getElementById('examTitleInput');
-
             loadingBadge.classList.remove('hidden');
             loadingBadge.classList.add('inline-flex');
 
-            const fileName = file.name;
-            const ext = fileName.split('.').pop().toLowerCase();
-
-            // Tự động đặt tên bài thi theo tên file
-            const cleanName = fileName.replace(/\.[^/.]+$/, "");
-            examTitleInput.value = `Ôn tập: ${cleanName}`;
+            const ext = file.name.split('.').pop().toLowerCase();
+            document.getElementById('examTitleInput').value = `Ôn tập: ${file.name.replace(/\.[^/.]+$/, '')}`;
 
             try {
                 let extractedText = '';
-
                 if (ext === 'txt') {
                     extractedText = await file.text();
                 } else if (ext === 'docx') {
                     const arrayBuffer = await file.arrayBuffer();
-                    // Dùng convertToHtml để giữ lại thẻ <strong> / <b> hoặc <u> đánh dấu đáp án đúng trong Word
-                    const htmlResult = await mammoth.convertToHtml({ arrayBuffer });
+                    const htmlResult = await mammoth.convertToHtml(
+                        { arrayBuffer },
+                        {
+                            styleMap: [
+                                "p[style-name='Highlight'] => mark",
+                                "r[style-name='Highlight'] => mark"
+                            ]
+                        }
+                    );
                     extractedText = convertDocxHtmlToMarkedText(htmlResult.value);
                 } else if (ext === 'pdf') {
                     const arrayBuffer = await file.arrayBuffer();
                     extractedText = await extractTextFromPDF(arrayBuffer);
                 } else {
-                    throw new Error('Định dạng file không được hỗ trợ. Vui lòng chọn file .docx, .pdf hoặc .txt');
+                    throw new Error('Chỉ hỗ trợ .docx, .pdf hoặc .txt');
                 }
 
-                if (!extractedText.trim()) {
-                    throw new Error('Không tìm thấy nội dung văn bản trong file này (có thể file PDF là dạng ảnh scan).');
-                }
-
-                rawTextInput.value = extractedText.trim();
+                if (!extractedText.trim()) throw new Error('Không trích xuất được văn bản từ file.');
+                document.getElementById('rawTextInput').value = extractedText.trim();
                 parseAndValidate(true);
-
             } catch (err) {
-                console.error(err);
-                showModal({
-                    title: 'Lỗi đọc file',
-                    message: err.message || 'Đã xảy ra lỗi khi xử lý tệp tin của bạn.',
-                    type: 'error'
-                });
+                showModal({ title: 'Lỗi đọc file', message: err.message, type: 'error' });
             } finally {
                 loadingBadge.classList.add('hidden');
                 loadingBadge.classList.remove('inline-flex');
@@ -790,172 +537,249 @@ D. Thẩm thấu`;
             }
         }
 
-        // Chuyển HTML từ Mammoth (.docx) sang text có đánh dấu * cho đáp án được in đậm/gạch chân
+        function hasAccentBorder(style) {
+            const borderProps = [
+                'border', 'border-left', 'border-right', 'border-top', 'border-bottom',
+                'border-color', 'border-left-color', 'border-right-color', 'border-top-color', 'border-bottom-color'
+            ];
+            for (const prop of borderProps) {
+                const re = new RegExp(`(?:^|;)\\s*${prop}\\s*:\\s*([^;]+)`, 'i');
+                const m = style.match(re);
+                if (m) {
+                    const val = m[1].toLowerCase().trim();
+                    if (val && !val.includes('none') && !val.includes('transparent') && !val.includes('#fff') && !val.includes('255, 255, 255')) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function isColoredOrHighlighted(el) {
+            if (!el) return false;
+            if (el.tagName === 'MARK') return true;
+
+            const style = (el.getAttribute('style') || '').toLowerCase();
+            if (hasAccentBorder(style)) return true;
+
+            const bgMatch = style.match(/background(?:-color)?\s*:\s*([^;]+)/);
+            if (bgMatch) {
+                const bg = bgMatch[1].trim();
+                if (bg && bg !== 'transparent' && !bg.includes('none') && !bg.includes('255, 255, 255') && !bg.includes('#fff')) {
+                    return true;
+                }
+            }
+
+            const colorMatch = style.match(/(?:^|;)\s*color\s*:\s*([^;]+)/);
+            if (colorMatch) {
+                const c = colorMatch[1].replace(/\s+/g, '');
+                const neutralColors = new Set([
+                    '#000', '#000000', 'black', 'rgb(0,0,0)',
+                    '#111', '#111111', '#222', '#222222', '#333', '#333333',
+                    'rgb(51,51,51)', 'rgb(34,34,34)', 'rgb(15,23,42)'
+                ]);
+                if (!neutralColors.has(c)) return true;
+            }
+            return false;
+        }
+
         function convertDocxHtmlToMarkedText(html) {
             const tempDiv = document.createElement('div');
             tempDiv.innerHTML = html;
 
-            const blocks = tempDiv.querySelectorAll('p, li, tr');
-            const lines = [];
+            const blocks = Array.from(tempDiv.querySelectorAll('p, li, tr'));
+            const parsedBlocks = blocks.map(block => {
+                const text = block.textContent.replace(/\s+/g, ' ').trim();
+                if (!text) return null;
 
-            blocks.forEach(block => {
-                let text = block.textContent.trim();
-                if (!text) return;
+                const isOption = /^(\*?\s*)?([A-Fa-f])[\.\)\:]/.test(text);
+                const hasBoldOrUnderline = Boolean(block.querySelector('strong, b, u'));
+                const coloredNodes = Array.from(block.querySelectorAll('*')).filter(isColoredOrHighlighted);
+                const hasColorOrHighlight = isColoredOrHighlighted(block) || coloredNodes.length > 0;
 
-                // Kiểm tra xem dòng này có bắt đầu bằng A., B., C., D. và được bôi đậm/gạch chân không
-                const boldOrUnderline = block.querySelector('strong, b, u');
-                if (boldOrUnderline) {
-                    const highlightedText = boldOrUnderline.textContent.trim();
-                    // Nếu phần in đậm chứa ký tự đầu của đáp án (VD: "A." hoặc "A. Nội dung")
-                    if (/^([A-Da-d])[\.\)\:]/.test(highlightedText) && !text.startsWith('*')) {
-                        text = '*' + text;
-                    }
+                return { text, isOption, hasBoldOrUnderline, hasColorOrHighlight };
+            }).filter(Boolean);
+
+            const optionBlocks = parsedBlocks.filter(b => b.isOption);
+            const coloredOptionCount = optionBlocks.filter(b => b.hasColorOrHighlight).length;
+            const wholeDocColored = optionBlocks.length >= 4 && (coloredOptionCount / optionBlocks.length) > 0.8;
+
+            return parsedBlocks.map(b => {
+                let line = b.text;
+                const markedByStyle = b.hasBoldOrUnderline || (!wholeDocColored && b.hasColorOrHighlight);
+                if (b.isOption && markedByStyle && !line.startsWith('*')) {
+                    line = '*' + line;
                 }
-                lines.push(text);
-            });
-
-            return lines.join('\n');
+                return line;
+            }).join('\n');
         }
 
-        // Trích xuất text từ PDF bằng PDF.js
         async function extractTextFromPDF(arrayBuffer) {
             const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            const OPS = pdfjsLib.OPS;
             let fullText = '';
+
+            const isNeutralColor = (rgb) => {
+                if (!rgb) return true;
+                const [r, g, b] = rgb;
+                const max = Math.max(r, g, b);
+                const min = Math.min(r, g, b);
+                return (max - min) < 25 && max < 90;
+            };
 
             for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
                 const page = await pdf.getPage(pageNum);
-                const textContent = await page.getTextContent();
-                let lastY = null;
-                let pageLines = [];
-                let currentLine = '';
+                const [textContent, opList] = await Promise.all([
+                    page.getTextContent(),
+                    page.getOperatorList()
+                ]);
+
+                let currentColor = [0, 0, 0];
+                const colorEvents = [];
+                const { fnArray, argsArray } = opList;
+
+                for (let i = 0; i < fnArray.length; i++) {
+                    const fn = fnArray[i];
+                    const args = argsArray[i];
+                    if (fn === OPS.setFillRGBColor) {
+                        currentColor = [args[0], args[1], args[2]];
+                    } else if (fn === OPS.setFillGray) {
+                        const v = Math.round(args[0] * 255);
+                        currentColor = [v, v, v];
+                    } else if (fn === OPS.setFillCMYKColor) {
+                        const [c, m, y, k] = args;
+                        currentColor = [
+                            Math.round(255 * (1 - c) * (1 - k)),
+                            Math.round(255 * (1 - m) * (1 - k)),
+                            Math.round(255 * (1 - y) * (1 - k))
+                        ];
+                    } else if (fn === OPS.showText || fn === OPS.showSpacedText) {
+                        colorEvents.push(currentColor);
+                    }
+                }
+
+                const lines = [];
+                let currentLine = null;
+                let colorCursor = 0;
 
                 for (const item of textContent.items) {
-                    if (lastY !== null && Math.abs(item.transform[5] - lastY) > 5) {
-                        pageLines.push(currentLine.trim());
-                        currentLine = '';
+                    if (!item.str || !item.str.trim()) continue;
+                    const y = Math.round(item.transform[5]);
+                    const rgb = colorEvents[colorCursor] || [0, 0, 0];
+                    colorCursor++;
+
+                    if (!currentLine || Math.abs(currentLine.y - y) > 5) {
+                        if (currentLine) lines.push(currentLine);
+                        currentLine = { y, parts: [{ text: item.str, colored: !isNeutralColor(rgb) }] };
+                    } else {
+                        currentLine.parts.push({ text: item.str, colored: !isNeutralColor(rgb) });
                     }
-                    currentLine += item.str + ' ';
-                    lastY = item.transform[5];
                 }
-                if (currentLine.trim()) pageLines.push(currentLine.trim());
+                if (currentLine) lines.push(currentLine);
+
+                const pageLines = lines.map(line => {
+                    const text = line.parts.map(p => p.text).join(' ').replace(/\s+/g, ' ').trim();
+                    const isOption = /^(\*?\s*)?([A-Fa-f])[\.\)\:]/.test(text);
+                    const hasColor = line.parts.some(p => p.colored);
+                    return (isOption && hasColor && !text.startsWith('*')) ? '*' + text : text;
+                });
+
                 fullText += pageLines.join('\n') + '\n';
             }
 
             return fullText;
         }
 
-        // ==================== BỘ PHÂN TÍCH CÂU HỎI THÔNG MINH (PARSER) ====================
         function parseQuestionsFromText(rawText) {
             if (!rawText || !rawText.trim()) return [];
-
-            // Chuẩn hóa xuống dòng
             const normalizedText = rawText.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-
-            // Tìm bảng đáp án ở cuối văn bản nếu có (VD: "1.A 2.B 3.C" hoặc "Câu 1: A")
             const answerKeyMap = extractTrailingAnswerKey(normalizedText);
+            const lines = normalizedText.split('\n').map(l => l.trim()).filter(Boolean);
 
-            const lines = normalizedText.split('\n').map(l => l.trim()).filter(l => l.length > 0);
             const questions = [];
             let currentQ = null;
 
-            // Regex nhận diện bắt đầu câu hỏi: "Câu 1:", "Câu 1.", "1.", "1)", "Bài 1:"
             const qStartRegex = /^(?:Câu|Bài|Question)?\s*(\d+)\s*[\.\:\)\-]\s*(.+)/i;
-            // Regex nhận diện đáp án ở đầu dòng: "*A.", "A.", "A)", "a."
-            const optStartRegex = /^(\*?)\s*([A-Da-d])\s*[\.\)\:]\s*(.+)/;
-            // Regex nhận diện dòng ghi đáp án trực tiếp: "Đáp án: B" hoặc "ĐA: B"
-            const inlineAnsRegex = /^(?:Đáp\s*án|ĐA|Answer|Key)\s*[\:\-\=]?\s*([A-Da-d])\b/i;
-            // Regex nhận diện dòng giải thích
+            const optStartRegex = /^(\*?)\s*([A-Fa-f])\s*[\.\)\:]\s*(.+)/;
+            const inlineAnsRegex = /^(?:Đáp\s*án(?:\s*đúng)?|ĐA|Answer|Key)\s*[\:\-\=]?\s*[\(\[]?([A-Fa-f])[\)\]]?\b/i;
             const explainRegex = /^(?:Giải\s*thích|Hướng\s*dẫn|HD)\s*[\:\-\.]\s*(.+)/i;
 
-            for (let i = 0; i < lines.length; i++) {
-                const line = lines[i];
+            for (const line of lines) {
+                if (/^(?:BẢNG\s*)?ĐÁP\s*ÁN(?:\s*THAM\s*KHẢO)?\s*[\:\-]?$/i.test(line)) break;
 
-                // Bỏ qua tiêu đề bảng đáp án cuối file
-                if (/^(?:BẢNG\s*)?ĐÁP\s*ÁN(?:\s*THAM\s*KHẢO)?\s*[\:\-]?$/i.test(line)) {
-                    break;
-                }
-
-                // Kiểm tra dòng giải thích
                 const expMatch = line.match(explainRegex);
                 if (expMatch && currentQ) {
                     currentQ.explanation = expMatch[1].trim();
                     continue;
                 }
 
-                // Kiểm tra dòng đáp án trực tiếp (VD: "Đáp án: C")
                 const ansMatch = line.match(inlineAnsRegex);
                 if (ansMatch && currentQ) {
-                    const letter = ansMatch[1].toUpperCase();
-                    const idx = ['A', 'B', 'C', 'D'].indexOf(letter);
-                    if (idx !== -1) currentQ.correctIndex = idx;
+                    const idx = ['A', 'B', 'C', 'D', 'E', 'F'].indexOf(ansMatch[1].toUpperCase());
+                    if (idx !== -1) {
+                        currentQ.correctIndex = idx;
+                        currentQ.missingAnswerKey = false;
+                    }
                     continue;
                 }
 
-                // Kiểm tra dòng bắt đầu đáp án A/B/C/D
                 const optMatch = line.match(optStartRegex);
                 if (optMatch && currentQ) {
-                    // Hỗ trợ trường hợp 4 đáp án nằm trên cùng 1 dòng (VD: "A. 10   B. 20   C. 30   D. 40")
                     const inlineMultiOpts = splitInlineOptions(line);
                     if (inlineMultiOpts.length >= 2) {
                         inlineMultiOpts.forEach(opt => {
                             currentQ.options.push(opt.text);
                             if (opt.isCorrect) {
                                 currentQ.correctIndex = currentQ.options.length - 1;
+                                currentQ.missingAnswerKey = false;
                             }
                         });
                     } else {
                         const isStarred = optMatch[1] === '*';
                         let optText = optMatch[3].trim();
-                        let isTrailingStar = false;
                         if (optText.endsWith('*')) {
-                            isTrailingStar = true;
                             optText = optText.slice(0, -1).trim();
-                        }
-                        currentQ.options.push(optText);
-                        if (isStarred || isTrailingStar) {
+                            currentQ.options.push(optText);
                             currentQ.correctIndex = currentQ.options.length - 1;
+                            currentQ.missingAnswerKey = false;
+                        } else {
+                            currentQ.options.push(optText);
+                            if (isStarred) {
+                                currentQ.correctIndex = currentQ.options.length - 1;
+                                currentQ.missingAnswerKey = false;
+                            }
                         }
                     }
                     continue;
                 }
 
-                // Kiểm tra dòng bắt đầu câu hỏi mới
                 const qMatch = line.match(qStartRegex);
                 if (qMatch) {
-                    // Lưu câu hỏi trước đó nếu hợp lệ (có ít nhất 2 đáp án)
-                    if (currentQ && currentQ.options.length >= 2) {
-                        questions.push(currentQ);
-                    }
+                    if (currentQ && currentQ.options.length >= 2) questions.push(currentQ);
                     const qNum = parseInt(qMatch[1], 10);
+                    const mappedKey = answerKeyMap[qNum];
                     currentQ = {
+                        id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}_${Math.random()}`,
                         originalNumber: qNum,
                         question: qMatch[2].trim(),
                         options: [],
-                        correctIndex: answerKeyMap[qNum] !== undefined ? answerKeyMap[qNum] : -1,
+                        correctIndex: mappedKey !== undefined ? mappedKey : -1,
+                        missingAnswerKey: mappedKey === undefined,
                         explanation: ''
                     };
                     continue;
                 }
 
-                // Nếu dòng không khớp mẫu nào, nối tiếp vào nội dung câu hỏi hoặc đáp án cuối cùng
                 if (currentQ) {
-                    if (currentQ.options.length === 0) {
-                        currentQ.question += ' ' + line;
-                    } else if (!currentQ.explanation) {
-                        currentQ.options[currentQ.options.length - 1] += ' ' + line;
-                    } else {
-                        currentQ.explanation += ' ' + line;
-                    }
+                    if (currentQ.options.length === 0) currentQ.question += ' ' + line;
+                    else if (!currentQ.explanation) currentQ.options[currentQ.options.length - 1] += ' ' + line;
+                    else currentQ.explanation += ' ' + line;
                 }
             }
 
-            // Đẩy câu hỏi cuối cùng vào danh sách
-            if (currentQ && currentQ.options.length >= 2) {
-                questions.push(currentQ);
-            }
+            if (currentQ && currentQ.options.length >= 2) questions.push(currentQ);
 
-            // Chuẩn hóa: Nếu câu nào chưa xác định được đáp án đúng, mặc định chọn đáp án đầu tiên (index 0) để tránh lỗi chấm điểm
-            questions.forEach((q, index) => {
+            questions.forEach(q => {
                 if (q.correctIndex < 0 || q.correctIndex >= q.options.length) {
                     q.correctIndex = 0;
                     q.missingAnswerKey = true;
@@ -965,9 +789,8 @@ D. Thẩm thấu`;
             return questions;
         }
 
-        // Tách nhiều đáp án nếu người dùng viết trên cùng 1 dòng (VD: "A. Hà Nội   B. Huế   C. Đà Nẵng   D. Cần Thơ")
         function splitInlineOptions(line) {
-            const regex = /(\*?)\b([A-Da-d])[\.\)\:]\s*(.*?)(?=(?:\s+\*?\b[A-Da-d][\.\)\:]\s)|$)/g;
+            const regex = /(\*?)\b([A-Fa-f])[\.\)\:]\s*(.*?)(?=(?:\s+\*?\b[A-Fa-f][\.\)\:]\s)|$)/g;
             const results = [];
             let match;
             while ((match = regex.exec(line)) !== null) {
@@ -977,77 +800,75 @@ D. Thẩm thấu`;
                     isCorrect = true;
                     text = text.slice(0, -1).trim();
                 }
-                results.push({
-                    letter: match[2].toUpperCase(),
-                    text,
-                    isCorrect
-                });
+                results.push({ text, isCorrect });
             }
             return results;
         }
 
-        // Trích xuất bảng đáp án ở cuối văn bản (VD: "1.A 2.C 3.D" hoặc "1-A, 2-B")
         function extractTrailingAnswerKey(text) {
             const map = {};
             const keySectionMatch = text.match(/(?:BẢNG\s*)?ĐÁP\s*ÁN[\s\S]*$/i);
-            const searchArea = keySectionMatch ? keySectionMatch[0] : text.slice(-1500);
-
-            const pairRegex = /(?:Câu\s*)?(\d+)\s*[\.\-\:\)]\s*([A-Da-d])\b/g;
-            let m;
-            let count = 0;
-            while ((m = pairRegex.exec(searchArea)) !== null) {
-                const qNum = parseInt(m[1], 10);
-                const ansIdx = ['A', 'B', 'C', 'D'].indexOf(m[2].toUpperCase());
+            if (!keySectionMatch) return map;
+            const pairRegex = /(?:Câu\s*)?(\d+)\s*[\.\-\:\)]\s*([A-Fa-f])\b/g;
+            let m, count = 0;
+            while ((m = pairRegex.exec(keySectionMatch[0])) !== null) {
+                const ansIdx = ['A', 'B', 'C', 'D', 'E', 'F'].indexOf(m[2].toUpperCase());
                 if (ansIdx !== -1) {
-                    map[qNum] = ansIdx;
+                    map[parseInt(m[1], 10)] = ansIdx;
                     count++;
                 }
             }
-            return count >= 3 ? map : {};
+            return count >= 1 ? map : {};
         }
 
-        // ==================== CẬP NHẬT TRẠNG THÁI GIAO DIỆN SETUP ====================
         function parseAndValidate(showToastModal = false) {
-            const rawText = document.getElementById('rawTextInput').value;
-            questionBank = parseQuestionsFromText(rawText);
-
+            questionBank = parseQuestionsFromText(document.getElementById('rawTextInput').value);
             const dot = document.getElementById('parseStatusDot');
             const statusText = document.getElementById('parseStatusText');
 
             if (questionBank.length > 0) {
                 const missingCount = questionBank.filter(q => q.missingAnswerKey).length;
                 dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
-                statusText.innerHTML = `Đã nhận diện thành công <strong class="text-emerald-700">${questionBank.length} câu hỏi</strong>` +
-                    (missingCount > 0 ? ` <span class="text-xs text-amber-600">(${missingCount} câu chưa có dấu * đáp án, tạm lấy câu A)</span>` : '');
-
+                statusText.innerHTML = `Đã nhận diện <strong class="text-emerald-700">${questionBank.length} câu hỏi</strong>` +
+                    (missingCount > 0 ? ` <span class="text-xs text-amber-600">(${missingCount} câu thiếu key — có thể sửa ở trang kết quả)</span>` : '');
                 if (showToastModal) {
                     showModal({
                         title: 'Phân tích đề cương thành công',
-                        message: `Hệ thống đã trích xuất được <strong>${questionBank.length} câu hỏi</strong> trắc nghiệm từ nội dung của bạn. Bạn đã sẵn sàng để bắt đầu làm bài!`,
+                        message: `Đã trích xuất <strong>${questionBank.length} câu hỏi</strong>.` + (missingCount > 0 ? `<br><span class="text-amber-600">Lưu ý: ${missingCount} câu chưa có dấu * / key rõ ràng.</span>` : ''),
                         confirmText: 'Tuyệt vời'
                     });
                 }
             } else {
                 dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
-                statusText.textContent = 'Chưa nhận diện được câu hỏi nào. Hãy kiểm tra lại định dạng.';
-                if (showToastModal && rawText.trim().length > 0) {
-                    showModal({
-                        title: 'Chưa nhận diện được câu hỏi',
-                        message: 'Vui lòng đảm bảo mỗi câu hỏi bắt đầu bằng <strong>Câu 1:</strong> (hoặc <strong>1.</strong>) và các đáp án bắt đầu bằng <strong>A. B. C. D.</strong>',
-                        type: 'warning'
-                    });
-                }
+                statusText.textContent = 'Chưa nhận diện được câu hỏi nào.';
             }
             return questionBank;
         }
 
+        function serializeBankToTxt() {
+            const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+            return questionBank.map((q, idx) => {
+                const opts = q.options.map((opt, i) => `${i === q.correctIndex ? '*' : ''}${letters[i] || i + 1}. ${opt}`).join('\n');
+                const exp = q.explanation ? `\nGiải thích: ${q.explanation}` : '';
+                return `Câu ${idx + 1}: ${q.question}\n${opts}${exp}`;
+            }).join('\n\n');
+        }
+
+        function downloadBankTxt() {
+            if (!questionBank.length) return;
+            const blob = new Blob([serializeBankToTxt()], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'de-cuong-da-sua-key.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
         function loadSampleData(autoStart = false) {
             document.getElementById('rawTextInput').value = SAMPLE_QUESTIONS_TEXT;
-            document.getElementById('examTitleInput').value = 'Đề thi thử Kiến thức Tổng hợp (30 câu nguồn)';
             parseAndValidate(false);
-            if (autoStart) {
-                startExam();
-            }
+            if (autoStart) startExam();
         }
 
         function clearInput() {
@@ -1061,7 +882,6 @@ D. Thẩm thấu`;
             const rangeBtn = document.getElementById('modeRangeBtn');
             const customBtn = document.getElementById('modeCustomBtn');
             const customWrapper = document.getElementById('customCountWrapper');
-
             if (mode === 'range') {
                 rangeBtn.className = 'p-3 rounded-xl border-2 border-azota-600 bg-azota-50/70 text-left transition cursor-pointer';
                 customBtn.className = 'p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition cursor-pointer';
@@ -1073,7 +893,6 @@ D. Thẩm thấu`;
             }
         }
 
-        // ==================== THUẬT TOÁN XÁO TRỘN NGẪU NHIÊN (FISHER-YATES) ====================
         function shuffleArray(array) {
             const arr = [...array];
             for (let i = arr.length - 1; i > 0; i--) {
@@ -1083,161 +902,103 @@ D. Thẩm thấu`;
             return arr;
         }
 
-        // ==================== BẮT ĐẦU LƯỢT THI MỚI ====================
         function startExam() {
             parseAndValidate(false);
-
-            if (questionBank.length === 0) {
-                showModal({
-                    title: 'Chưa có dữ liệu câu hỏi',
-                    message: 'Vui lòng tải file đề cương (.docx, .pdf, .txt), dán nội dung vào khung nhập liệu hoặc bấm <strong>"Dùng thử đề mẫu ngay"</strong>.',
-                    type: 'warning'
-                });
+            if (!questionBank.length) {
+                showModal({ title: 'Chưa có dữ liệu', message: 'Vui lòng nhập hoặc tải đề cương trước.', type: 'warning' });
                 return;
             }
 
-            // Xác định số lượng câu hỏi cho lượt thi này
             let targetCount = 20;
             if (questionCountMode === 'range') {
-                // Chọn ngẫu nhiên một số nguyên từ 20 đến 25
-                const random20to25 = Math.floor(Math.random() * 6) + 20; // 20, 21, 22, 23, 24, 25
-                targetCount = Math.min(random20to25, questionBank.length);
+                targetCount = Math.min(Math.floor(Math.random() * 6) + 20, questionBank.length);
             } else {
                 const customVal = parseInt(document.getElementById('customQuestionCount').value, 10) || 20;
                 targetCount = Math.max(1, Math.min(customVal, questionBank.length));
             }
 
             const shouldShuffleOptions = document.getElementById('shuffleOptionsToggle').checked;
+            const sampled = shuffleArray(questionBank).slice(0, targetCount);
 
-            // Rút ngẫu nhiên targetCount câu hỏi từ ngân hàng câu hỏi
-            const sampledQuestions = shuffleArray(questionBank).slice(0, targetCount);
-
-            // Chuẩn bị dữ liệu câu hỏi cho bài thi (đảo đáp án nếu bật)
-            activeQuestions = sampledQuestions.map((q, idx) => {
-                const optionObjects = q.options.map((text, optIdx) => ({
+            activeQuestions = sampled.map((bankQ, idx) => {
+                const optionObjects = bankQ.options.map((text, optIdx) => ({
                     text,
-                    isCorrect: optIdx === q.correctIndex
+                    isCorrect: optIdx === bankQ.correctIndex
                 }));
-
                 const finalOptions = shouldShuffleOptions ? shuffleArray(optionObjects) : optionObjects;
-                const newCorrectIndex = finalOptions.findIndex(o => o.isCorrect);
-
                 return {
                     index: idx,
-                    question: q.question,
+                    bankId: bankQ.id,
+                    question: bankQ.question,
                     options: finalOptions.map(o => o.text),
-                    correctIndex: newCorrectIndex,
-                    explanation: q.explanation
+                    correctIndex: finalOptions.findIndex(o => o.isCorrect),
+                    missingAnswerKey: bankQ.missingAnswerKey,
+                    explanation: bankQ.explanation
                 };
             });
 
-            // Reset trạng thái làm bài
             userAnswers = {};
             flaggedQuestions.clear();
+            document.getElementById('activeExamTitle').textContent = document.getElementById('examTitleInput').value.trim() || 'Bài luyện tập';
+            document.getElementById('activeExamSubtitle').textContent = `Đề ngẫu nhiên ${activeQuestions.length} câu (từ ${questionBank.length} câu)`;
 
-            // Cập nhật tiêu đề & phụ đề bài thi
-            const examTitle = document.getElementById('examTitleInput').value.trim() || 'Bài luyện tập trắc nghiệm';
-            document.getElementById('activeExamTitle').textContent = examTitle;
-            document.getElementById('activeExamSubtitle').textContent = `Đề ngẫu nhiên ${activeQuestions.length} câu (từ ngân hàng ${questionBank.length} câu)`;
-
-            // Render giao diện phòng thi
             renderExamQuestions();
             renderQuestionPalette();
             updateProgressCounter();
 
-            // Chuyển màn hình
             document.getElementById('setupScreen').classList.add('hidden');
             document.getElementById('resultScreen').classList.add('hidden');
             document.getElementById('examScreen').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'instant' });
 
-            // Khởi động đồng hồ đếm ngược
-            const minutes = parseInt(document.getElementById('timeLimitSelect').value, 10);
-            startTimer(minutes);
+            startTimer(parseInt(document.getElementById('timeLimitSelect').value, 10));
         }
 
-        // ==================== RENDER DANH SÁCH CÂU HỎI & BẢNG ĐIỀU HƯỚNG ====================
         function renderExamQuestions() {
             const container = document.getElementById('questionsContainer');
             const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
-
-            container.innerHTML = activeQuestions.map((q, qIdx) => {
-                const optionsHtml = q.options.map((optText, optIdx) => {
-                    return `
-                        <button type="button"
-                            id="optBtn_${qIdx}_${optIdx}"
-                            onclick="selectAnswer(${qIdx}, ${optIdx})"
-                            class="w-full text-left p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-white hover:bg-azota-50/60 hover:border-azota-400 transition flex items-start gap-3.5 group cursor-pointer">
-                            <span id="optBadge_${qIdx}_${optIdx}" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-azota-100 group-hover:text-azota-700 transition">
-                                ${letters[optIdx] || optIdx + 1}
-                            </span>
-                            <span class="text-sm sm:text-base text-slate-800 pt-1 leading-relaxed font-medium">${escapeHtml(optText)}</span>
+            container.innerHTML = activeQuestions.map((q, qIdx) => `
+                <div id="questionCard_${qIdx}" class="question-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                    <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
+                        <span class="px-3 py-1 rounded-lg bg-azota-600 text-white font-bold text-xs sm:text-sm">Câu ${qIdx + 1}</span>
+                        <button type="button" id="flagBtn_${qIdx}" onclick="toggleFlagQuestion(${qIdx})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 bg-slate-100 hover:bg-amber-50 hover:text-amber-600 transition cursor-pointer">
+                            <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                            <span>Đánh dấu xem lại</span>
                         </button>
-                    `;
-                }).join('');
-
-                return `
-                    <div id="questionCard_${qIdx}" class="question-card bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6 transition">
-                        <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="px-3 py-1 rounded-lg bg-azota-600 text-white font-bold text-xs sm:text-sm">
-                                    Câu ${qIdx + 1}
-                                </span>
-                            </div>
-                            <button type="button"
-                                id="flagBtn_${qIdx}"
-                                onclick="toggleFlagQuestion(${qIdx})"
-                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 bg-slate-100 hover:bg-amber-50 hover:text-amber-600 transition cursor-pointer">
-                                <i data-lucide="flag" class="w-3.5 h-3.5"></i>
-                                <span>Đánh dấu xem lại</span>
-                            </button>
-                        </div>
-
-                        <div class="mt-4 text-base sm:text-[17px] font-semibold text-slate-900 leading-relaxed">
-                            ${escapeHtml(q.question)}
-                        </div>
-
-                        <div class="mt-5 space-y-3">
-                            ${optionsHtml}
-                        </div>
                     </div>
-                `;
-            }).join('');
-
+                    <div class="mt-4 text-base sm:text-[17px] font-semibold text-slate-900 leading-relaxed">${escapeHtml(q.question)}</div>
+                    <div class="mt-5 space-y-3">
+                        ${q.options.map((optText, optIdx) => `
+                            <button type="button" id="optBtn_${qIdx}_${optIdx}" onclick="selectAnswer(${qIdx}, ${optIdx})" class="w-full text-left p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-white hover:bg-azota-50/60 hover:border-azota-400 transition flex items-start gap-3.5 group cursor-pointer">
+                                <span id="optBadge_${qIdx}_${optIdx}" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-azota-100 group-hover:text-azota-700 transition">${letters[optIdx] || optIdx + 1}</span>
+                                <span class="text-sm sm:text-base text-slate-800 pt-1 leading-relaxed font-medium">${escapeHtml(optText)}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
             lucide.createIcons();
         }
 
         function renderQuestionPalette() {
-            const grid = document.getElementById('questionPaletteGrid');
-            grid.innerHTML = activeQuestions.map((_, idx) => `
-                <button type="button"
-                    id="paletteBtn_${idx}"
-                    onclick="scrollToQuestion(${idx})"
-                    class="h-10 rounded-xl font-bold text-sm border border-slate-300 bg-slate-50 text-slate-700 hover:border-azota-500 transition flex items-center justify-center cursor-pointer">
-                    ${idx + 1}
-                </button>
+            document.getElementById('questionPaletteGrid').innerHTML = activeQuestions.map((_, idx) => `
+                <button type="button" id="paletteBtn_${idx}" onclick="scrollToQuestion(${idx})" class="h-10 rounded-xl font-bold text-sm border border-slate-300 bg-slate-50 text-slate-700 hover:border-azota-500 transition flex items-center justify-center cursor-pointer">${idx + 1}</button>
             `).join('');
         }
 
-        // ==================== TƯƠNG TÁC CHỌN ĐÁP ÁN & GẮN CỜ ====================
         function selectAnswer(qIdx, optIdx) {
             userAnswers[qIdx] = optIdx;
-            const q = activeQuestions[qIdx];
-
-            // Cập nhật giao diện các nút đáp án trong câu hỏi đó
-            q.options.forEach((_, idx) => {
+            activeQuestions[qIdx].options.forEach((_, idx) => {
                 const btn = document.getElementById(`optBtn_${qIdx}_${idx}`);
                 const badge = document.getElementById(`optBadge_${qIdx}_${idx}`);
-
                 if (idx === optIdx) {
-                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-azota-600 bg-azota-50/80 transition flex items-start gap-3.5 cursor-pointer shadow-2xs';
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-azota-600 bg-azota-50/80 transition flex items-start gap-3.5 cursor-pointer shadow-sm';
                     badge.className = 'w-8 h-8 rounded-lg bg-azota-600 text-white font-bold text-sm flex items-center justify-center shrink-0 transition';
                 } else {
                     btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-white hover:bg-azota-50/60 hover:border-azota-400 transition flex items-start gap-3.5 group cursor-pointer';
                     badge.className = 'w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-azota-100 group-hover:text-azota-700 transition';
                 }
             });
-
             updatePaletteItemStyle(qIdx);
             updateProgressCounter();
         }
@@ -1256,55 +1017,40 @@ D. Thẩm thấu`;
 
         function updatePaletteItemStyle(qIdx) {
             const paletteBtn = document.getElementById(`paletteBtn_${qIdx}`);
-            const isAnswered = userAnswers[qIdx] !== undefined;
-            const isFlagged = flaggedQuestions.has(qIdx);
-
-            if (isFlagged) {
-                // Ưu tiên hiển thị màu vàng cam nếu đang cắm cờ
-                paletteBtn.className = 'h-10 rounded-xl font-bold text-sm bg-amber-400 text-slate-900 border border-amber-500 shadow-2xs transition flex items-center justify-center cursor-pointer relative';
-            } else if (isAnswered) {
-                // Xanh dương đậm nếu đã chọn đáp án
-                paletteBtn.className = 'h-10 rounded-xl font-bold text-sm bg-azota-600 text-white border border-azota-700 shadow-2xs transition flex items-center justify-center cursor-pointer';
+            if (flaggedQuestions.has(qIdx)) {
+                paletteBtn.className = 'h-10 rounded-xl font-bold text-sm bg-amber-400 text-slate-900 border border-amber-500 transition flex items-center justify-center cursor-pointer';
+            } else if (userAnswers[qIdx] !== undefined) {
+                paletteBtn.className = 'h-10 rounded-xl font-bold text-sm bg-azota-600 text-white border border-azota-700 transition flex items-center justify-center cursor-pointer';
             } else {
-                // Trắng/xám nhạt nếu chưa làm
                 paletteBtn.className = 'h-10 rounded-xl font-bold text-sm border border-slate-300 bg-slate-50 text-slate-700 hover:border-azota-500 transition flex items-center justify-center cursor-pointer';
             }
         }
 
         function updateProgressCounter() {
-            const answeredCount = Object.keys(userAnswers).length;
-            document.getElementById('progressCounter').textContent = `${answeredCount}/${activeQuestions.length} câu`;
+            document.getElementById('progressCounter').textContent = `${Object.keys(userAnswers).length}/${activeQuestions.length} câu`;
         }
 
         function scrollToQuestion(qIdx) {
-            const card = document.getElementById(`questionCard_${qIdx}`);
-            if (card) {
-                card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            document.getElementById(`questionCard_${qIdx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        // ==================== ĐỒNG HỒ ĐẾM NGƯỢC ====================
         function startTimer(minutes) {
             clearInterval(timerInterval);
             examStartTime = Date.now();
             const timerBox = document.getElementById('timerBox');
             const timerDisplay = document.getElementById('timerDisplay');
-
             if (minutes <= 0) {
                 totalExamSeconds = 0;
                 timerDisplay.textContent = 'Không giới hạn';
                 timerBox.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm';
                 return;
             }
-
             totalExamSeconds = minutes * 60;
             remainingSeconds = totalExamSeconds;
             updateTimerUI();
-
             timerInterval = setInterval(() => {
                 remainingSeconds--;
                 updateTimerUI();
-
                 if (remainingSeconds <= 0) {
                     clearInterval(timerInterval);
                     submitExam(true);
@@ -1314,28 +1060,21 @@ D. Thẩm thấu`;
 
         function updateTimerUI() {
             const timerBox = document.getElementById('timerBox');
-            const timerDisplay = document.getElementById('timerDisplay');
-
             const mins = Math.floor(Math.max(0, remainingSeconds) / 60);
             const secs = Math.max(0, remainingSeconds) % 60;
-            timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-
-            // Cảnh báo đỏ khi còn dưới 1 phút
-            if (remainingSeconds <= 60) {
-                timerBox.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-600 font-bold text-sm sm:text-base animate-pulse';
-            } else {
-                timerBox.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-azota-50 border border-azota-200 text-azota-700 font-bold text-sm sm:text-base';
-            }
+            document.getElementById('timerDisplay').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            timerBox.className = remainingSeconds <= 60
+                ? 'flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-600 font-bold text-sm sm:text-base animate-pulse'
+                : 'flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-azota-50 border border-azota-200 text-azota-700 font-bold text-sm sm:text-base';
         }
 
-        // ==================== XÁC NHẬN THOÁT & NỘP BÀI ====================
         function confirmExitExam() {
             showModal({
                 title: 'Thoát khỏi bài thi?',
-                message: 'Tiến trình làm bài hiện tại sẽ không được lưu lại. Bạn có chắc chắn muốn quay về màn hình chính?',
+                message: 'Tiến trình hiện tại sẽ không được lưu.',
                 type: 'warning',
                 showCancel: true,
-                confirmText: 'Thoát bài thi',
+                confirmText: 'Thoát',
                 onConfirm: () => {
                     clearInterval(timerInterval);
                     document.getElementById('examScreen').classList.add('hidden');
@@ -1348,17 +1087,9 @@ D. Thẩm thấu`;
             const total = activeQuestions.length;
             const answered = Object.keys(userAnswers).length;
             const unanswered = total - answered;
-
-            let msg = `Bạn đã hoàn thành <strong>${answered}/${total}</strong> câu hỏi.`;
-            if (unanswered > 0) {
-                msg += `<br><span class="text-amber-600 font-medium">Vẫn còn ${unanswered} câu chưa trả lời.</span> Bạn có chắc chắn muốn nộp bài ngay?`;
-            } else {
-                msg += ` Bạn đã sẵn sàng nộp bài để xem kết quả?`;
-            }
-
             showModal({
                 title: 'Xác nhận nộp bài',
-                message: msg,
+                message: `Bạn đã làm <strong>${answered}/${total}</strong> câu.` + (unanswered > 0 ? `<br><span class="text-amber-600">Còn ${unanswered} câu chưa làm.</span>` : ''),
                 type: unanswered > 0 ? 'warning' : 'info',
                 showCancel: true,
                 confirmText: 'Nộp bài ngay',
@@ -1366,110 +1097,96 @@ D. Thẩm thấu`;
             });
         }
 
-        // ==================== CHẤM ĐIỂM & HIỂN THỊ KẾT QUẢ ====================
-        function submitExam(isAutoTimeout = false) {
-            clearInterval(timerInterval);
-
-            // Tính thời gian hoàn thành
-            const elapsedSeconds = Math.max(1, Math.floor((Date.now() - examStartTime) / 1000));
-            const mins = Math.floor(elapsedSeconds / 60);
-            const secs = elapsedSeconds % 60;
-            const timeFormatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-
-            // Chấm điểm từng câu
-            let correctCount = 0;
-            let wrongCount = 0;
-            let unansweredCount = 0;
-
+        function recalculateStats() {
+            let correctCount = 0, wrongCount = 0, unansweredCount = 0;
             activeQuestions.forEach((q, idx) => {
                 const chosen = userAnswers[idx];
-                if (chosen === undefined) {
-                    unansweredCount++;
-                } else if (chosen === q.correctIndex) {
-                    correctCount++;
-                } else {
-                    wrongCount++;
-                }
+                if (chosen === undefined) unansweredCount++;
+                else if (chosen === q.correctIndex) correctCount++;
+                else wrongCount++;
             });
 
-            // Thang điểm 10 (làm tròn 2 chữ số thập phân)
             const rawScore = (correctCount / activeQuestions.length) * 10;
             const finalScore = Number.isInteger(rawScore) ? rawScore.toString() : rawScore.toFixed(2).replace(/\.?0+$/, '');
-
-            // Cập nhật thống kê lên UI
             document.getElementById('finalScoreText').textContent = finalScore;
             document.getElementById('statCorrect').textContent = `${correctCount} / ${activeQuestions.length}`;
             document.getElementById('statWrong').textContent = wrongCount;
             document.getElementById('statUnanswered').textContent = unansweredCount;
-            document.getElementById('statTimeTaken').textContent = timeFormatted;
 
-            // Lời nhận xét động theo điểm số
+            const mins = Math.floor(lastExamElapsedSeconds / 60);
+            const secs = lastExamElapsedSeconds % 60;
+            document.getElementById('statTimeTaken').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
             const feedbackEl = document.getElementById('scoreFeedbackMsg');
-            if (rawScore >= 9) {
-                feedbackEl.textContent = 'Xuất sắc! Bạn đã làm chủ hoàn toàn kiến thức của đề cương này.';
-            } else if (rawScore >= 7) {
-                feedbackEl.textContent = 'Khá tốt! Hãy xem lại một vài câu sai bên dưới để đạt điểm tuyệt đối nhé.';
-            } else if (rawScore >= 5) {
-                feedbackEl.textContent = 'Đạt yêu cầu! Bạn nên luyện thêm vài lượt đề ngẫu nhiên để ghi nhớ sâu hơn.';
-            } else {
-                feedbackEl.textContent = 'Cần cố gắng hơn! Hãy rà soát kỹ đáp án chi tiết bên dưới và thử lại đề mới.';
-            }
+            if (rawScore >= 9) feedbackEl.textContent = 'Xuất sắc! Bạn đã nắm vững kiến thức.';
+            else if (rawScore >= 7) feedbackEl.textContent = 'Khá tốt! Xem lại vài câu sai bên dưới nhé.';
+            else if (rawScore >= 5) feedbackEl.textContent = 'Đạt yêu cầu! Nên luyện thêm vài lượt nữa.';
+            else feedbackEl.textContent = 'Cần cố gắng hơn! Rà lại đáp án chi tiết bên dưới.';
+        }
 
-            // Render chi tiết bài làm
+        function submitExam(isAutoTimeout = false) {
+            clearInterval(timerInterval);
+            lastExamElapsedSeconds = Math.max(1, Math.floor((Date.now() - examStartTime) / 1000));
+            recalculateStats();
             renderReviewDetails('all');
-
-            // Chuyển sang màn hình kết quả
             document.getElementById('examScreen').classList.add('hidden');
             document.getElementById('resultScreen').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
-
             if (isAutoTimeout) {
-                showModal({
-                    title: 'Hết giờ làm bài!',
-                    message: 'Thời gian làm bài đã kết thúc. Hệ thống đã tự động thu bài và chấm điểm của bạn.',
-                    type: 'warning'
-                });
+                showModal({ title: 'Hết giờ làm bài!', message: 'Hệ thống đã tự động thu bài.', type: 'warning' });
             }
         }
 
+        function setCorrectKey(qIdx, optIdx) {
+            const q = activeQuestions[qIdx];
+            q.correctIndex = optIdx;
+            q.missingAnswerKey = false;
+
+            const bankItem = questionBank.find(item => item.id === q.bankId);
+            if (bankItem) {
+                const matchedBankOptIdx = bankItem.options.indexOf(q.options[optIdx]);
+                if (matchedBankOptIdx !== -1) {
+                    bankItem.correctIndex = matchedBankOptIdx;
+                    bankItem.missingAnswerKey = false;
+                }
+            }
+            document.getElementById('rawTextInput').value = serializeBankToTxt();
+            parseAndValidate(false);
+            recalculateStats();
+            renderReviewDetails(currentReviewFilter);
+        }
+
         function renderReviewDetails(filterMode = 'all') {
+            currentReviewFilter = filterMode;
             const container = document.getElementById('reviewContainer');
             const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-            // Cập nhật nút filter
-            const allBtn = document.getElementById('filterAllBtn');
-            const wrongBtn = document.getElementById('filterWrongBtn');
-            if (filterMode === 'all') {
-                allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-azota-600 text-white transition';
-                wrongBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
-            } else {
-                wrongBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition';
-                allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
-            }
+            document.getElementById('filterAllBtn').className = filterMode === 'all'
+                ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-azota-600 text-white transition'
+                : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
+            document.getElementById('filterWrongBtn').className = filterMode === 'wrong'
+                ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition'
+                : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
 
             const itemsHtml = activeQuestions.map((q, qIdx) => {
                 const chosen = userAnswers[qIdx];
                 const isCorrect = chosen === q.correctIndex;
                 const isUnanswered = chosen === undefined;
+                if (filterMode === 'wrong' && isCorrect) return '';
 
-                if (filterMode === 'wrong' && isCorrect) {
-                    return '';
-                }
+                let statusBadge = isCorrect
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Chính xác</span>`
+                    : isUnanswered
+                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200 text-xs font-bold"><i data-lucide="minus-circle" class="w-3.5 h-3.5"></i> Chưa trả lời</span>`
+                        : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold"><i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Trả lời sai</span>`;
 
-                // Badge trạng thái câu
-                let statusBadge = '';
-                if (isCorrect) {
-                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Chính xác</span>`;
-                } else if (isUnanswered) {
-                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200 text-xs font-bold"><i data-lucide="minus-circle" class="w-3.5 h-3.5"></i> Chưa trả lời</span>`;
-                } else {
-                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold"><i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Trả lời sai</span>`;
-                }
+                const missingBadge = q.missingAnswerKey
+                    ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-semibold">Thiếu key gốc</span>`
+                    : '';
 
                 const optionsHtml = q.options.map((optText, optIdx) => {
                     const isThisCorrect = optIdx === q.correctIndex;
                     const isThisChosen = optIdx === chosen;
-
                     let cardClass = 'border-slate-200 bg-white text-slate-700';
                     let badgeClass = 'bg-slate-100 text-slate-600';
                     let tagHtml = '';
@@ -1478,65 +1195,52 @@ D. Thẩm thấu`;
                         cardClass = 'border-emerald-500 bg-emerald-50/70 text-emerald-950 font-semibold';
                         badgeClass = 'bg-emerald-600 text-white';
                         tagHtml = `<span class="ml-auto text-xs font-bold text-emerald-700 shrink-0">Đáp án đúng</span>`;
-                    } else if (isThisChosen && !isThisCorrect) {
+                    } else if (isThisChosen) {
                         cardClass = 'border-rose-500 bg-rose-50/70 text-rose-950 font-semibold';
                         badgeClass = 'bg-rose-600 text-white';
                         tagHtml = `<span class="ml-auto text-xs font-bold text-rose-600 shrink-0">Bạn chọn</span>`;
                     }
 
+                    const fixBtn = !isThisCorrect
+                        ? `<button type="button" onclick="setCorrectKey(${qIdx}, ${optIdx})" class="${isThisChosen ? 'ml-2' : 'ml-auto'} text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-600 hover:text-emerald-800 transition shrink-0 cursor-pointer">Đặt làm đáp án đúng</button>`
+                        : '';
+
                     return `
                         <div class="p-3.5 rounded-xl border ${cardClass} flex items-center gap-3">
-                            <span class="w-7 h-7 rounded-lg ${badgeClass} font-bold text-xs flex items-center justify-center shrink-0">
-                                ${letters[optIdx] || optIdx + 1}
-                            </span>
+                            <span class="w-7 h-7 rounded-lg ${badgeClass} font-bold text-xs flex items-center justify-center shrink-0">${letters[optIdx] || optIdx + 1}</span>
                             <span class="text-sm leading-relaxed">${escapeHtml(optText)}</span>
                             ${tagHtml}
+                            ${fixBtn}
                         </div>
                     `;
                 }).join('');
 
-                const explanationHtml = q.explanation ? `
-                    <div class="mt-4 p-3.5 rounded-xl bg-azota-50/70 border border-azota-200/80 text-xs sm:text-sm text-azota-900 flex items-start gap-2.5">
-                        <i data-lucide="lightbulb" class="w-4 h-4 text-azota-600 shrink-0 mt-0.5"></i>
-                        <div><strong class="font-bold">Giải thích:</strong> ${escapeHtml(q.explanation)}</div>
-                    </div>
-                ` : '';
+                const explanationHtml = q.explanation
+                    ? `<div class="mt-4 p-3.5 rounded-xl bg-azota-50/70 border border-azota-200/80 text-xs sm:text-sm text-azota-900"><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>`
+                    : '';
 
                 return `
-                    <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
                         <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-white font-bold text-xs">Câu ${qIdx + 1}</span>
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-slate-800 text-white font-bold text-xs">Câu ${qIdx + 1}</span>
+                                ${missingBadge}
+                            </div>
                             ${statusBadge}
                         </div>
-                        <div class="mt-3.5 text-base font-semibold text-slate-900 leading-relaxed">
-                            ${escapeHtml(q.question)}
-                        </div>
-                        <div class="mt-4 space-y-2.5">
-                            ${optionsHtml}
-                        </div>
+                        <div class="mt-3.5 text-base font-semibold text-slate-900 leading-relaxed">${escapeHtml(q.question)}</div>
+                        <div class="mt-4 space-y-2.5">${optionsHtml}</div>
                         ${explanationHtml}
                     </div>
                 `;
             }).join('');
 
-            container.innerHTML = itemsHtml || `
-                <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
-                    Không có câu hỏi nào trong mục lọc này. Bạn đã làm đúng tất cả!
-                </div>
-            `;
+            container.innerHTML = itemsHtml || `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">Không có câu hỏi nào trong mục lọc này.</div>`;
             lucide.createIcons();
         }
 
-        function filterReview(mode) {
-            renderReviewDetails(mode);
-        }
-
-        // ==================== LÀM ĐỀ MỚI NGẪU NHIÊN / QUAY LẠI SETUP ====================
-        function startNewRandomQuiz() {
-            // Rút ngẫu nhiên lại bộ câu hỏi mới từ ngân hàng đề cương hiện tại và bắt đầu ngay
-            startExam();
-        }
-
+        function filterReview(mode) { renderReviewDetails(mode); }
+        function startNewRandomQuiz() { startExam(); }
         function backToSetup() {
             clearInterval(timerInterval);
             document.getElementById('resultScreen').classList.add('hidden');
@@ -1544,15 +1248,9 @@ D. Thẩm thấu`;
             document.getElementById('setupScreen').classList.remove('hidden');
         }
 
-        // Hàm chống XSS khi hiển thị nội dung đề cương
         function escapeHtml(str) {
             if (!str) return '';
-            return str
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
         }
     </script>
 </body>
